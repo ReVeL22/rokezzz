@@ -1,0 +1,23 @@
+<section class="content">
+  <div class="transformations-page">
+    <h2>Przemiany Klientów</h2>
+    <p>Zobacz, jak moi klienci zmienili swoje ciało dzięki treningom personalnym.</p>
+
+    <mat-grid-list [cols]="cols" rowHeight="400px" gutterSize="16px">
+      @for (t of transformations; track t.before) {
+        <mat-grid-tile>
+          <mat-card class="transformation-card">
+            <div class="images">
+              <img [src]="t.before" alt="{{t.name}} przed" class="before">
+              <img [src]="t.after" alt="{{t.name}} po" class="after">
+            </div>
+            <mat-card-title>{{ t.name }}</mat-card-title>
+            <mat-card-content>
+              <p>{{ t.description }}</p>
+            </mat-card-content>
+          </mat-card>
+        </mat-grid-tile>
+      }
+    </mat-grid-list>
+  </div>
+</section>

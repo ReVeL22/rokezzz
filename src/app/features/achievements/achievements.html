@@ -1,0 +1,22 @@
+<section class="content">
+  <div class="achievement-main">
+    <section class="achievements-page">
+      <h2>Osiągnięcia</h2>
+      <p>Moje sukcesy i osiągnięcia w pracy trenera personalnego.</p>
+
+      <mat-grid-list [cols]="cols" rowHeight="400px" gutterSize="8px" class="grid">
+        @for (achievement of achievements; track achievement.image) {
+          <mat-grid-tile>
+            <mat-card class="achievement-card">
+              <img mat-card-image [src]="achievement.image" [alt]="achievement.title">
+              <mat-card-title>{{ achievement.title }}</mat-card-title>
+              <mat-card-content>
+                <p>{{ achievement.description }}</p>
+              </mat-card-content>
+            </mat-card>
+          </mat-grid-tile>
+        }
+      </mat-grid-list>
+    </section>
+  </div>
+</section>

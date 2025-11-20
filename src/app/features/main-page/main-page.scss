@@ -1,0 +1,23 @@
+.content {
+  min-height: 100vh;
+  background-image: url("/images/hantle.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  justify-content: center;
+
+  .move-on {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    align-self: center;
+    font-size: 38px;
+    color: #fff;
+
+    p {
+      line-height: normal;
+      text-align: center;
+    }
+  }
+}

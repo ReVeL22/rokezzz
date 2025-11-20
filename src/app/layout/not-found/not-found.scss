@@ -1,0 +1,40 @@
+.not-found-container {
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-family: Arial, sans-serif;
+
+  h1 {
+    font-size: 100px;
+    margin: 0;
+    color: #263b95;
+  }
+
+  h2 {
+    margin-top: 10px;
+    font-size: 28px;
+  }
+
+  p {
+    margin-top: 10px;
+    font-size: 18px;
+    opacity: 0.7;
+  }
+
+  .home-btn {
+    margin-top: 25px;
+    background: #263b95;
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: 0.2s;
+
+    &:hover {
+      background: #1d2f7a;
+    }
+  }
+}

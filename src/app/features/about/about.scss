@@ -1,0 +1,66 @@
+.content {
+  background-image: url("/images/bg1.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  .about-page {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+
+    .about-card {
+      max-width: 800px;
+      padding: 2rem;
+
+      .profile {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1.5rem;
+
+        .profile-pic {
+          width: 150px;
+          height: 150px;
+          border-radius: 50%;
+          object-fit: cover;
+          margin-right: 2rem;
+        }
+
+        .profile-text {
+          h2 {
+            margin-bottom: 0.5rem;
+          }
+
+          p {
+            color: #555;
+            line-height: 1.5;
+          }
+        }
+      }
+
+      .skills {
+        h3 {
+          margin-top: 2rem;
+          margin-bottom: 0.5rem;
+        }
+
+        ul {
+          list-style-type: disc;
+          padding-left: 1.5rem;
+          color: #555;
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 900px) {
+  .about-card .profile {
+    flex-direction: column;
+    text-align: center;
+
+    .profile-pic {
+      margin: 0 0 1rem 0;
+    }
+  }
+}

@@ -1,0 +1,25 @@
+<section class="content">
+  <div class="about-page">
+    <mat-card class="about-card">
+      <div class="profile">
+        <div class="profile-text">
+          <h2>O mnie</h2>
+          <p>Cześć! Nazywam się Kamil Ślimak i jestem certyfikowanym trenerem personalnym.
+            Pomagam klientom osiągać swoje cele sylwetkowe, poprawiać kondycję i zdrowie.</p>
+        </div>
+      </div>
+
+      <mat-divider></mat-divider>
+
+      <div class="skills">
+        <h3>Moje kompetencje:</h3>
+        <ul>
+          @for (skill of skills; track skill.id) {
+            <li>{{ skill.skill }}</li>
+          }
+        </ul>
+      </div>
+    </mat-card>
+  </div>
+</section>
+

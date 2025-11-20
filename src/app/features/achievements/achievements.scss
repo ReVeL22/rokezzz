@@ -1,0 +1,62 @@
+.content {
+  background-image: url("/images/bg3.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  .achievement-main {
+    min-height: 100vh;
+    width: 100%;
+
+    .achievements-page {
+      padding-top: 190px;
+      text-align: center;
+
+      h2 {
+        margin-bottom: 0.5rem;
+      }
+
+      p {
+        margin-bottom: 0.5rem;
+        color: #555;
+      }
+
+      .grid {
+        display: flex;
+        justify-content: center;
+      }
+
+      .achievement-card {
+        max-width: 300px;
+        margin: 0 auto;
+
+        img {
+          height: 200px;
+          object-fit: cover;
+        }
+
+        mat-card-title {
+          font-size: 1.2rem;
+          margin-top: 0.5rem;
+        }
+
+        mat-card-content p {
+          color: #555;
+          font-size: 0.95rem;
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 900px) {
+  .achievements-page {
+    padding-top: 100px !important;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  mat-grid-list {
+    grid-template-columns: 1fr !important;
+  }
+}

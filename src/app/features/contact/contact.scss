@@ -1,0 +1,53 @@
+.content {
+  align-items: center;
+  justify-content: center;
+  background-image: url("/images/contact.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  .contact-page {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 2rem;
+    margin-top: 70px;
+
+    .contact-card {
+      width: 100%;
+      max-width: 500px;
+      padding: 2rem;
+
+      h2 {
+        text-align: center;
+        margin-bottom: 0.5rem;
+      }
+
+      p {
+        text-align: center;
+        margin-bottom: 1.5rem;
+        color: #555;
+      }
+
+      .full-width {
+        width: 100%;
+        margin-bottom: 1rem;
+      }
+
+      button {
+        display: block;
+        margin: 0 auto;
+      }
+    }
+  }
+
+  @media screen and (max-width: 420px) {
+    .contact-page {
+      padding: 1rem;
+
+      .contact-card {
+        padding: 1rem;
+      }
+    }
+  }
+}

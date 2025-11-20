@@ -1,0 +1,13 @@
+<section class="content">
+  <div class="gallery-page">
+    <h2>Galeria</h2>
+    <p>Zdjęcia z treningów, wydarzeń i przemian moich klientów.</p>
+    <div class="gallery-grid">
+      @for (img of galleryImages; track img.id) {
+        <mat-card class="gallery-card">
+          <img mat-card-image [src]="img.path" alt="Galeria zdjęć">
+        </mat-card>
+      }
+    </div>
+  </div>
+</section>

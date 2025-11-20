@@ -1,0 +1,83 @@
+<main class="content">
+  <div class="sign-page">
+    <mat-card class="sign-card">
+      <h2>Umów trening</h2>
+      <p>Wybierz datę, godzinę i rodzaj treningu, a skontaktujemy się z Tobą.</p>
+
+      @if (!loading) {
+        <form [formGroup]="signForm" (ngSubmit)="onSubmit()">
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>Imię i nazwisko</mat-label>
+            <input matInput formControlName="name" required>
+            @if (signForm.get('name')?.hasError('required') && signForm.get('name')?.touched) {
+              <mat-error>Imię i nazwisko jest wymagane.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="email" required type="email">
+            @if (signForm.get('email')?.hasError('required') && signForm.get('email')?.touched) {
+              <mat-error>Email jest wymagany.</mat-error>
+            }
+
+            @if (signForm.get('email')?.hasError('email') && signForm.get('email')?.touched) {
+              <mat-error>Niepoprawny format adresu.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>Telefon</mat-label>
+            <input matInput formControlName="phone" required type="tel" pattern="^[0-9]{9}">
+            @if (signForm.get('phone')?.hasError('required') && signForm.get('phone')?.touched) {
+              <mat-error>Numer telefonu jest wymagany.</mat-error>
+            }
+
+            @if (signForm.get('phone')?.hasError('pattern')) {
+              <mat-error>Podaj poprawny numer telefonu (cyfry).</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>Data treningu</mat-label>
+            <input matInput [matDatepicker]="picker" [matDatepickerFilter]="dateFilter" formControlName="date" required>
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+            @if (signForm.get('date')?.hasError('required') && signForm.get('date')?.touched) {
+              <mat-error>Data treningu jest wymagana.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>Godzina treningu</mat-label>
+            <input matInput type="time" formControlName="time" required>
+            @if (signForm.get('time')?.hasError('required') && signForm.get('time')?.touched) {
+              <mat-error>Godzina treningu jest wymagana.</mat-error>
+            }
+          </mat-form-field>
+
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>Rodzaj treningu</mat-label>
+            <mat-select formControlName="type" required>
+              @for (t of trainingTypes; track t.id) {
+                <mat-option [value]="t.name">{{ t.name }}</mat-option>
+              }
+            </mat-select>
+            @if (signForm.get('type')?.hasError('required') && signForm.get('type')?.touched) {
+              <mat-error>Rodzaj treningu jest wymagany.</mat-error>
+            }
+          </mat-form-field>
+
+          <button mat-raised-button color="primary" type="submit" [disabled]="!signForm.valid">
+            Umów trening
+          </button>
+        </form>
+      }
+      @if (loading) {
+        <div class="spinner-wrapper">
+          <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
+        </div>
+      }
+    </mat-card>
+  </div>
+</main>

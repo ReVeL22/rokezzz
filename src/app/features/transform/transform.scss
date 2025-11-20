@@ -1,0 +1,58 @@
+.content {
+  background-image: url("/images/bg2.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  .mat-mdc-card {
+    width: 400px;
+  }
+
+  .transformations-page {
+    padding-top: 12vh;
+    text-align: center;
+    width: 100%;
+
+    h2 {
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: #555;
+    }
+
+    .transformation-card {
+      max-width: 350px;
+      margin: 0 auto;
+
+      .images {
+        display: flex;
+        justify-content: space-between;
+
+        img {
+          width: 48%;
+          height: 200px;
+          object-fit: cover;
+          border-radius: 4px;
+        }
+      }
+
+      mat-card-title {
+        margin-top: 0.5rem;
+        font-size: 1.2rem;
+      }
+
+      mat-card-content p {
+        font-size: 0.95rem;
+        color: #555;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 900px) {
+  .transformations-page {
+    margin-top: 40px;
+  }
+}
